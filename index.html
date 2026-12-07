@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SE 3309 SQL Practice</title>
-<meta name="description" content="Practice SQL SELECT with interactive exercises based on SE 3309A Unit 8.">
+<meta name="description" content="Practice SQL with interactive exercises based on SE 3309A Units 7–12.">
 <style>
 :root{color-scheme:dark;--ink:#f8f8f2;--muted:#b8bad2;--line:#494a62;--paper:#21222c;--surface:#282a36;--cyan:#8be9fd;--purple:#bd93f9;--pink:#ff79c6;--green:#50fa7b;--red:#ff8f99;--active:#3d3454;--editor:#1d1e28;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,textarea,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}button:disabled{opacity:.48;cursor:default}a{color:var(--cyan)}h1,h2,p{margin:0}
 .mast{background:#181922;color:var(--ink);border-bottom:2px solid var(--purple)}.mast-inner{max-width:1430px;margin:auto;padding:1rem clamp(1rem,3vw,2.4rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;font-weight:750;font-size:1.13rem}.mark{display:grid;place-items:center;background:var(--purple);color:#181922;border-radius:8px;width:38px;height:38px;font:700 .92rem var(--mono)}.unit{font-size:.85rem;color:var(--muted)}
 main{max-width:1430px;margin:auto;padding:1.65rem clamp(1rem,3vw,2.4rem) 1.4rem}.intro{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}.intro h1{font-size:clamp(2rem,4.3vw,3.45rem);line-height:1.05;letter-spacing:-.03em;font-weight:700}.intro p{color:var(--muted);margin-top:.48rem}.progress{min-width:min(100%,315px);display:grid;gap:.32rem;font-size:.86rem;font-weight:650}progress{width:100%;height:8px;appearance:none;border:0;background:var(--line);border-radius:9px}progress::-webkit-progress-bar{background:var(--line);border-radius:9px}progress::-webkit-progress-value{background:var(--purple);border-radius:9px}progress::-moz-progress-bar{background:var(--purple);border-radius:9px}
 .layout{display:grid;grid-template-columns:minmax(215px,246px) minmax(0,1fr) minmax(220px,275px);gap:1rem;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}.side-title,.bar{padding:.8rem .95rem;border-bottom:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:.6rem}.curriculum{padding:.42rem .55rem .65rem}.topic{padding:.62rem .48rem .17rem;color:var(--muted);font-size:.82rem;font-weight:720}.lesson{width:100%;display:flex;align-items:center;gap:.55rem;border:0;color:var(--ink);background:var(--surface);text-align:left;border-radius:7px;padding:.35rem .48rem;font-size:.875rem;line-height:1.35}.lesson:hover,.lesson[aria-current=true]{background:var(--active);color:var(--cyan)}.lesson[aria-current=true]{font-weight:750;box-shadow:inset 2px 0 var(--purple)}.index{font: .79rem var(--mono);color:var(--muted);min-width:1.3rem}.completed .index{color:var(--green);font-weight:800}.mobile-nav{display:none}
-.workspace{display:grid;gap:.9rem;min-width:0}.question{padding:1rem 1.12rem 1.1rem;border-top:3px solid var(--purple)}.kicker{display:flex;flex-wrap:wrap;gap:.35rem .7rem;color:var(--purple);font-weight:750;font-size:.79rem;margin-bottom:.3rem}.question h2{line-height:1.17;font-size:clamp(1.36rem,3vw,1.9rem);letter-spacing:-.033em}.question p{margin-top:.55rem}.contract{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.contract code,summary code{font-family:var(--mono);color:var(--cyan)}.actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.btn{padding:.36rem .66rem;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:670;white-space:nowrap}.btn:hover:not(:disabled){background:#363749}.primary{background:var(--purple);color:#211831;border-color:var(--purple)}.primary:hover:not(:disabled){background:#d2b4fc}.editor .bar{background:#252634;color:var(--ink);border-color:var(--line);flex-wrap:wrap}.editor .btn:not(.primary){background:#303143;color:var(--ink);border-color:#5a5c78}.editor .btn:not(.primary):hover{background:#414259}.editor-grid{display:grid;grid-template-columns:auto 1fr;background:var(--editor);color:var(--ink)}.lines{margin:0;padding:.8rem .65rem;text-align:right;font:.86rem/1.6 var(--mono);color:#a2a5c5;border-right:1px solid #3a3b52;overflow:hidden;white-space:pre;height:100%;min-height:0;user-select:none}.editor textarea{display:block;resize:none;width:100%;height:calc(var(--editor-rows,7) * 1.376rem + 1.72rem);padding:.8rem .85rem;background:transparent;border:0;color:var(--ink);font:.86rem/1.6 var(--mono);tab-size:2;outline-offset:-3px;white-space:pre;overflow:auto}.editor textarea::placeholder{color:#a7a9c5}.editor-foot{background:#252634;color:var(--muted);font-size:.77rem;padding:.4rem .8rem}.feedback{padding:.59rem .86rem;font-size:.89rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.feedback[data-state=good]{color:var(--green);background:#24372f}.feedback[data-state=bad]{color:var(--red);background:#3c2936}.support{padding:.75rem .9rem;background:#302c42;font-size:.93rem}.support pre{margin:.5rem 0 0;overflow:auto;white-space:pre-wrap;font:.86rem/1.55 var(--mono)}.support button{margin-top:.6rem}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.topic-picker{padding:.75rem .85rem .2rem;display:grid;gap:.35rem}.topic-picker label{font-size:.8rem;color:var(--muted);font-weight:700}.topic-picker select{width:100%;min-width:0;padding:.5rem;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
+.workspace{display:grid;gap:.9rem;min-width:0}.question{padding:1rem 1.12rem 1.1rem;border-top:3px solid var(--purple)}.kicker{display:flex;flex-wrap:wrap;gap:.35rem .7rem;color:var(--purple);font-weight:750;font-size:.79rem;margin-bottom:.3rem}.question h2{line-height:1.17;font-size:clamp(1.36rem,3vw,1.9rem);letter-spacing:-.033em}.question p{margin-top:.55rem}.compatibility{margin-top:.85rem;padding:.7rem .8rem;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:7px;background:#302c42;font-size:.85rem;color:var(--muted)}.compatibility summary{cursor:pointer;color:var(--ink);font-weight:700}.compatibility p{margin-top:.4rem}.contract{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.contract code,summary code{font-family:var(--mono);color:var(--cyan)}.actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.btn{padding:.36rem .66rem;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:670;white-space:nowrap}.btn:hover:not(:disabled){background:#363749}.primary{background:var(--purple);color:#211831;border-color:var(--purple)}.primary:hover:not(:disabled){background:#d2b4fc}.editor .bar{background:#252634;color:var(--ink);border-color:var(--line);flex-wrap:wrap}.editor .btn:not(.primary){background:#303143;color:var(--ink);border-color:#5a5c78}.editor .btn:not(.primary):hover{background:#414259}.editor-grid{display:grid;grid-template-columns:auto 1fr;background:var(--editor);color:var(--ink)}.lines{margin:0;padding:.8rem .65rem;text-align:right;font:.86rem/1.6 var(--mono);color:#a2a5c5;border-right:1px solid #3a3b52;overflow:hidden;white-space:pre;height:100%;min-height:0;user-select:none}.editor textarea{display:block;resize:none;width:100%;height:calc(var(--editor-rows,7) * 1.376rem + 1.72rem);padding:.8rem .85rem;background:transparent;border:0;color:var(--ink);font:.86rem/1.6 var(--mono);tab-size:2;outline-offset:-3px;white-space:pre;overflow:auto}.editor textarea::placeholder{color:#a7a9c5}.editor-foot{background:#252634;color:var(--muted);font-size:.77rem;padding:.4rem .8rem}.feedback{padding:.59rem .86rem;font-size:.89rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.feedback[data-state=good]{color:var(--green);background:#24372f}.feedback[data-state=bad]{color:var(--red);background:#3c2936}.support{padding:.75rem .9rem;background:#302c42;font-size:.93rem}.support pre{margin:.5rem 0 0;overflow:auto;white-space:pre-wrap;font:.86rem/1.55 var(--mono)}.support button{margin-top:.6rem}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .result-pane{min-width:0}.result-pane+.result-pane{border-left:1px solid var(--line)}
 .result .bar{background:#2d2e3d;flex-wrap:wrap;padding:.6rem .7rem}
 .result .bar h3{font-size:.91rem;line-height:1.25;margin:0}
@@ -40,7 +41,7 @@ main{max-width:1430px;margin:auto;padding:1.65rem clamp(1rem,3vw,2.4rem) 1.4rem}
 </style>
 </head>
 <body>
-<header class="mast"><div class="mast-inner"><div class="brand"><span class="mark" aria-hidden="true">&gt;_</span>SE 3309 SQL Practice</div><span class="unit">Database Management Systems · Unit 8</span></div></header>
+<header class="mast"><div class="mast-inner"><div class="brand"><span class="mark" aria-hidden="true">&gt;_</span>SE 3309 SQL Practice</div><span class="unit">Database Management Systems · Units 7–12</span></div></header>
 <main>
 <section class="intro"><div><h1>SQL Practice</h1><p>Write queries against a sample property-rental database.</p></div><div class="progress">
   <div class="progress-header"><span id="progress-label">Score</span><button class="btn" id="reset-progress" type="button" aria-haspopup="dialog">Reset progress</button></div>
@@ -48,10 +49,10 @@ main{max-width:1430px;margin:auto;padding:1.65rem clamp(1rem,3vw,2.4rem) 1.4rem}
   <div class="progress-counts" role="status" aria-live="polite"><strong id="score"></strong><span id="skipped-count"></span><span id="remaining-count"></span></div>
 </div></section>
 <div class="layout">
-<nav class="card sidebar" aria-label="Exercises"><div class="side-title">Exercises</div><div class="curriculum" id="curriculum"></div><select class="mobile-nav" id="lesson-select" aria-label="Choose exercise"></select></nav>
+<nav class="card sidebar" aria-label="Exercises"><div class="side-title">Exercises</div><div class="topic-picker"><label for="topic-select">Topic</label><select id="topic-select" aria-label="Choose topic"></select></div><div class="curriculum" id="curriculum"></div><select class="mobile-nav" id="lesson-select" aria-label="Choose exercise"></select></nav>
 <div class="workspace">
-<section class="card question" aria-labelledby="task-title"><div class="kicker"><span id="task-topic"></span><span id="task-slide"></span></div><h2 id="task-title"></h2><p id="task-prompt"></p><p class="contract" id="contract"></p></section>
-<section class="card editor" aria-label="SQL workspace"><div class="bar"><label for="query">SQL editor</label><div class="actions"><button type="button" class="btn" id="reset">Clear editor</button><button type="button" class="btn" id="format" aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter">Format SQL</button><button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="solution">Solution</button><button type="button" class="btn primary" id="run">Run &amp; check</button></div></div><div class="editor-grid"><pre class="lines" id="lines" aria-hidden="true">1</pre><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your SELECT statement…" aria-describedby="editor-help" wrap="off"></textarea></div><div class="editor-foot" id="editor-help">Ctrl / ⌘ + Enter to run · Ctrl / ⌘ + Shift + Enter to format · One SELECT statement</div></section>
+<section class="card question" aria-labelledby="task-title"><div class="kicker"><span id="task-topic"></span><span id="task-slide"></span></div><h2 id="task-title"></h2><p id="task-prompt"></p><p class="contract" id="contract"></p><details class="compatibility" id="compatibility" open hidden><summary>Course SQL compatibility</summary><p id="compatibility-text"></p></details></section>
+<section class="card editor" aria-label="SQL workspace"><div class="bar"><label for="query">SQL editor</label><div class="actions"><button type="button" class="btn" id="reset">Clear editor</button><button type="button" class="btn" id="format" aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter">Format SQL</button><button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="solution">Solution</button><button type="button" class="btn primary" id="run">Run &amp; check</button></div></div><div class="editor-grid"><pre class="lines" id="lines" aria-hidden="true">1</pre><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your SQL statement…" aria-describedby="editor-help" wrap="off"></textarea></div><div class="editor-foot" id="editor-help">Ctrl / ⌘ + Enter to run · Ctrl / ⌘ + Shift + Enter to format · One statement per attempt (except transactions)</div></section>
 <section class="card support" id="support" aria-label="Exercise help" hidden><div id="support-text"></div><pre id="support-sql" hidden></pre><button class="btn" id="load-solution" type="button" hidden>Load into editor</button></section>
 <section class="card result" aria-label="Query output comparison">
   <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
@@ -71,6 +72,7 @@ main{max-width:1430px;margin:auto;padding:1.65rem clamp(1rem,3vw,2.4rem) 1.4rem}
 </div>
 <aside class="reference" aria-label="Database reference">
 <section class="card schema"><div class="side-title"><span>Database schema</span><span class="small">5 tables</span></div><div class="content" id="schema"></div></section>
+
 <details class="card notes"><summary>SELECT clause order</summary><ol><li><code>SELECT</code> chooses output columns.</li><li><code>FROM</code> names the source table.</li><li><code>WHERE</code> filters individual rows.</li><li><code>GROUP BY</code> forms groups.</li><li><code>HAVING</code> filters groups.</li><li><code>ORDER BY</code> sorts the result.</li></ol><p>Within grouped queries, put every selected column outside an aggregate in <code>GROUP BY</code>. Follow the course rule even when SQLite accepts a bare column.</p></details>
 </aside>
 </div>
@@ -159,8 +161,88 @@ const groups = [
     ["Filter rows and then filter groups", "40–47", "Staff", "Ignore staff earning under 12,000. Among the remaining staff, keep branches with at least two people. Return branch number, staffCount, and totalSalary sorted by totalSalary descending, then branch number ascending.", "SELECT branchNo, COUNT(*) AS staffCount, SUM(salary) AS totalSalary\nFROM Staff\nWHERE salary >= 12000\nGROUP BY branchNo\nHAVING COUNT(*) >= 2\nORDER BY totalSalary DESC, branchNo ASC;", "WHERE removes individual salaries before grouping. HAVING filters on the resulting group size.", true]
   ]]
 ];
-const exercises = groups.flatMap(([topic, items]) => items.map(([title,slide,table,prompt,sql,hint,ordered=false]) =>
-  ({topic,title,slide,table,prompt,sql,hint,ordered})));
+
+// Additional exercises follow the original 22 so saved progress keeps its meaning.
+const changed = (sql, observe, kind, setup = '', after = '') => ({sql, observe, kind, setup, after});
+groups.push(
+  ["Subqueries", [
+    ["Staff at a particular branch", "Unit 9 · 3–5", "Staff", "Return staffNo, fName, lName and position for staff at the branch on 163 Main St. Use a subquery to find its branch number.", "SELECT staffNo, fName, lName, position FROM Staff WHERE branchNo = (SELECT branchNo FROM Branch WHERE street = '163 Main St');", "The inner query finds the matching branch number."],
+    ["Above-average salary", "Unit 9 · 6–8", "Staff", "Return staffNo, fName, lName and salary for staff earning more than the average salary across all staff.", "SELECT staffNo, fName, lName, salary FROM Staff WHERE salary > (SELECT AVG(salary) FROM Staff);", "Calculate the overall average in a scalar subquery."],
+    ["Branches in London", "Unit 9 · 10–11", "Staff", "Return staffNo and fName for staff working in any London branch.", "SELECT staffNo, fName FROM Staff WHERE branchNo IN (SELECT branchNo FROM Branch WHERE city = 'London');", "IN can test membership in the result of a subquery."],
+    ["Staff in an existing London branch", "Unit 10 · 22–27", "Staff", "Return staffNo and fName for staff at a London branch using a correlated EXISTS subquery.", "SELECT s.staffNo, s.fName FROM Staff s WHERE EXISTS (SELECT 1 FROM Branch b WHERE b.branchNo = s.branchNo AND b.city = 'London');", "Correlate the inner branch number with the outer staff row."],
+    ["Branches without staff", "Unit 10 · 22–27", "Branch", "Return branchNo and city for branches with no staff, using NOT EXISTS.", "SELECT b.branchNo, b.city FROM Branch b WHERE NOT EXISTS (SELECT 1 FROM Staff s WHERE s.branchNo = b.branchNo);", "A correlated NOT EXISTS tests whether any matching staff row exists."]
+  ]],
+  ["Joins", [
+    ["Match staff to branches", "Unit 10 · 3–7", "Staff", "Return staffNo, fName and city for each staff member with a matching branch.", "SELECT s.staffNo, s.fName, b.city FROM Staff s JOIN Branch b ON s.branchNo = b.branchNo;", "Join on branchNo and qualify ambiguous names."],
+    ["Count staff at every branch", "Unit 10 · 12–17", "Branch", "Return branchNo and staffCount for every branch, including branches without staff.", "SELECT b.branchNo, COUNT(s.staffNo) AS staffCount FROM Branch b LEFT JOIN Staff s ON b.branchNo = s.branchNo GROUP BY b.branchNo;", "LEFT JOIN preserves unmatched branches; count a column from Staff."],
+    ["Viewings and properties", "Unit 10 · 3–7", "Viewing", "Return clientNo, propertyNo and city for every viewing with a matching property.", "SELECT v.clientNo, v.propertyNo, p.city FROM Viewing v JOIN PropertyForRent p ON v.propertyNo = p.propertyNo;", "Join Viewing to PropertyForRent on propertyNo."]
+  ]],
+  ["Set operations", [
+    ["Cities with branches or rentals", "Unit 10 · 28–33", "Branch", "List each city appearing in Branch or PropertyForRent once, as city.", "SELECT city FROM Branch UNION SELECT city FROM PropertyForRent;", "UNION removes duplicates."],
+    ["Cities with both", "Unit 10 · 34–36", "Branch", "List each city that has both a branch and a rental property, as city.", "SELECT city FROM Branch INTERSECT SELECT city FROM PropertyForRent;", "INTERSECT keeps values in both results."],
+    ["Branch cities without rentals", "Unit 10 · 37–38", "Branch", "List each city with a branch but no rental property, as city.", "SELECT city FROM Branch EXCEPT SELECT city FROM PropertyForRent;", "EXCEPT removes rows appearing in the second result."]
+  ]],
+  ["INSERT", [
+    ["Insert a staff member", "Unit 10 · 39–42", "Staff", "Insert staff member SG16, Alan Brown, Assistant, salary 8300, branch B003. Supply all six columns.", "INSERT INTO Staff (staffNo, fName, lName, position, salary, branchNo) VALUES ('SG16', 'Alan', 'Brown', 'Assistant', 8300, 'B003');", "List the target columns and matching values.", false, changed(null, "SELECT * FROM Staff", "INSERT")],
+    ["Copy London branches", "Unit 10 · 43–46", "Branch", "Copy branchNo and city for London branches into the initially empty BranchCopy table using INSERT … SELECT.", "INSERT INTO BranchCopy (branchNo, city) SELECT branchNo, city FROM Branch WHERE city = 'London';", "Use SELECT in place of VALUES.", false, changed(null, "SELECT * FROM BranchCopy", "INSERT", "CREATE TABLE BranchCopy (branchNo TEXT, city TEXT)")]
+  ]],
+  ["UPDATE", [
+    ["Give managers a raise", "Unit 10 · 47–50", "Staff", "Increase the salary of every Manager by 5%, leaving other staff unchanged.", "UPDATE Staff SET salary = salary * 1.05 WHERE position = 'Manager';", "A WHERE clause limits which rows are changed.", false, changed(null, "SELECT * FROM Staff", "UPDATE")],
+    ["Promote a staff member", "Unit 10 · 51", "Staff", "Change SG14's position to Manager and salary to 22000 in one UPDATE.", "UPDATE Staff SET position = 'Manager', salary = 22000 WHERE staffNo = 'SG14';", "Separate assignments in SET with a comma.", false, changed(null, "SELECT * FROM Staff", "UPDATE")],
+    ["Raise every rent", "Unit 10 · 47–49", "PropertyForRent", "Increase every property's rent by 25.", "UPDATE PropertyForRent SET rent = rent + 25;", "Without WHERE, UPDATE affects every row.", false, changed(null, "SELECT * FROM PropertyForRent", "UPDATE")]
+  ]],
+  ["DELETE", [
+    ["Remove viewings of PG4", "Unit 10 · 52–53", "Viewing", "Delete all viewings of property PG4, leaving the other rows intact.", "DELETE FROM Viewing WHERE propertyNo = 'PG4';", "Use a WHERE condition to limit the deletion.", false, changed(null, "SELECT * FROM Viewing", "DELETE")],
+    ["Clear the viewing table", "Unit 10 · 52–53", "Viewing", "Delete every row from Viewing while keeping the table.", "DELETE FROM Viewing;", "DELETE without WHERE removes rows, not the table.", false, changed(null, "SELECT * FROM Viewing", "DELETE")]
+  ]],
+  ["Views", [
+    ["Create a branch view", "Unit 11 · 6–9", "Staff", "Create a view named Manager3Staff containing staffNo, fName and lName for staff at branch B003.", "CREATE VIEW Manager3Staff AS SELECT staffNo, fName, lName FROM Staff WHERE branchNo = 'B003';", "CREATE VIEW names a stored SELECT query.", false, changed(null, "SELECT * FROM Manager3Staff", "CREATE VIEW")],
+    ["Create a grouped view", "Unit 11 · 10", "Staff", "Create a view named BranchCounts with branchNo and staffCount for each branch represented in Staff.", "CREATE VIEW BranchCounts AS SELECT branchNo, COUNT(*) AS staffCount FROM Staff GROUP BY branchNo;", "The defining SELECT can group rows.", false, changed(null, "SELECT * FROM BranchCounts", "CREATE VIEW")]
+  ]],
+  ["Tables and indexes", [
+    ["Create a table", "Unit 7 · 30–31", "Staff", "Create a table called Trainee with staffNo TEXT and fName TEXT, in that order.", "CREATE TABLE Trainee (staffNo TEXT, fName TEXT);", "Use CREATE TABLE with the two column definitions.", false, changed(null, "SELECT name, type FROM pragma_table_info('Trainee')", "CREATE TABLE")],
+    ["Define a primary key", "Unit 7 · 13–19, 30", "Staff", "Create a table named Trainee with staffNo TEXT NOT NULL as its primary key and fName TEXT NOT NULL, in that order.", "CREATE TABLE Trainee (staffNo TEXT NOT NULL PRIMARY KEY, fName TEXT NOT NULL);", "Declare required columns NOT NULL and use PRIMARY KEY for staffNo.", false, changed(null, "SELECT name, type, \"notnull\", pk FROM pragma_table_info('Trainee')", "CREATE TABLE")],
+    ["Define a foreign key", "Unit 7 · 20–23, 30", "Staff", "Create a table named Assignment with branchNo TEXT referencing ParentBranch(branchNo), using ON DELETE CASCADE. ParentBranch already exists.", "CREATE TABLE Assignment (branchNo TEXT, FOREIGN KEY (branchNo) REFERENCES ParentBranch(branchNo) ON DELETE CASCADE);", "Use FOREIGN KEY ... REFERENCES and specify the delete action.", false, changed(null, "SELECT \"table\", \"from\", \"to\", on_delete FROM pragma_foreign_key_list('Assignment')", "CREATE TABLE", "CREATE TABLE ParentBranch (branchNo TEXT PRIMARY KEY)")],
+    ["Add a column", "Unit 7 · 35–38", "Staff", "Add a TEXT column named email to Staff.", "ALTER TABLE Staff ADD COLUMN email TEXT;", "Use ALTER TABLE ... ADD COLUMN.", false, changed(null, "SELECT name, type FROM pragma_table_info('Staff')", "ALTER TABLE")],
+    ["Create a composite index", "Unit 11 · 39–41", "PropertyForRent", "Create an index named RentInd on PropertyForRent, first by city then by rent.", "CREATE INDEX RentInd ON PropertyForRent (city, rent);", "Name the columns in the required order.", false, changed(null, "SELECT name FROM pragma_index_info('RentInd')", "CREATE INDEX")]
+  ]],
+  ["Transactions", [
+    ["Roll back a raise", "Unit 12 · 14–19", "Staff", "Begin a transaction, increase every salary by 1000, then roll it back. Submit all three statements together.", "BEGIN; UPDATE Staff SET salary = salary + 1000; ROLLBACK;", "BEGIN starts a transaction; ROLLBACK undoes its changes.", false, changed(null, "SELECT * FROM Staff", "TRANSACTION")],
+    ["Commit a raise", "Unit 12 · 14–19", "Staff", "Begin a transaction, increase every salary by 1000, and commit it. Submit all three statements together.", "BEGIN; UPDATE Staff SET salary = salary + 1000; COMMIT;", "COMMIT keeps the changes made in the transaction.", false, changed(null, "SELECT * FROM Staff", "TRANSACTION")]
+  ]],
+  ["Triggers", [
+    ["Log new viewings", "Unit 12 · 28–36", "Viewing", "Create an AFTER INSERT trigger named LogViewing that adds NEW.clientNo to ViewingLog(clientNo) for every inserted viewing. Use SQLite trigger syntax.", "CREATE TRIGGER LogViewing AFTER INSERT ON Viewing BEGIN INSERT INTO ViewingLog (clientNo) VALUES (NEW.clientNo); END;", "Use AFTER INSERT, NEW.clientNo, and a BEGIN ... END trigger body.", false, changed(null, "SELECT * FROM ViewingLog", "CREATE TRIGGER", "CREATE TABLE ViewingLog (clientNo TEXT)", "INSERT INTO Viewing VALUES ('CR99','PG4','2004-07-01',NULL)")]
+  ]]
+);
+
+// SQLite lacks several ISO features from the lectures. These questions check their concepts without pretending SQLite can execute them.
+groups.push(["SQL concepts and ISO features", [
+  ["ANY and ALL", "Unit 9 · 12–16", "Staff", "Which statement is true for x > ALL (subquery) when the subquery returns no rows? Enter A, B, or C: A) true  B) false  C) NULL.", "A", "ALL is true when there is no value that violates the comparison.", false, {quiz:true}],
+  ["ANY and the empty set", "Unit 9 · 12–16", "Staff", "Which statement is true for x > ANY (subquery) when the subquery returns no rows? Enter A, B, or C: A) true  B) false  C) NULL.", "B", "ANY needs at least one value satisfying the comparison.", false, {quiz:true}],
+  ["Referential actions", "Unit 7 · 20–22", "Staff", "A parent row is deleted and a child foreign key specifies ON DELETE SET NULL. What happens to the matching child rows? Enter A, B, or C: A) they are deleted  B) their foreign key is set to NULL  C) they are always unchanged.", "B", "SET NULL changes the child foreign-key value.", false, {quiz:true}],
+  ["Domain constraints", "Unit 7 · 15–18", "Staff", "What does a SQL domain define? Enter A, B, or C: A) a reusable type with optional default and constraints  B) an index  C) a copy of a table.", "A", "The slides define a domain using CREATE DOMAIN.", false, {quiz:true}],
+  ["View check option", "Unit 11 · 6–7, 27–28", "Staff", "What does WITH CHECK OPTION enforce on changes made through a view? Enter A, B, or C: A) all rows are unique  B) changed rows must satisfy the relevant view condition  C) the view is materialized.", "B", "Consider whether a changed row may disappear from the view.", false, {quiz:true}],
+  ["Materialized views", "Unit 11 · 34–38", "Staff", "What is the key maintenance tradeoff of a materialized view? Enter A, B, or C: A) it stores results that need refreshing after base data changes  B) it can never be queried  C) it always recomputes every time without storage.", "A", "Materialization stores a result; think about currency.", false, {quiz:true}],
+  ["Granting privileges", "Unit 12 · 4–9", "Staff", "Which SQL statement grants everyone permission to read Branch? Enter A, B, or C: A) GRANT SELECT ON Branch TO PUBLIC  B) GRANT DELETE ON Branch TO PUBLIC  C) REVOKE SELECT ON Branch FROM PUBLIC.", "A", "SELECT is the read privilege and PUBLIC means all authorized users.", false, {quiz:true}],
+  ["Revoking privileges", "Unit 12 · 10–13", "Staff", "Which SQL statement removes the SELECT privilege on Branch from PUBLIC? Enter A, B, or C: A) DELETE SELECT ON Branch  B) REVOKE SELECT ON Branch FROM PUBLIC  C) GRANT SELECT ON Branch TO PUBLIC.", "B", "REVOKE removes a previously granted privilege.", false, {quiz:true}],
+  ["Isolation phenomena", "Unit 12 · 21–24", "Staff", "A transaction reads another transaction's uncommitted change. What is this called? Enter A, B, or C: A) phantom read  B) dirty read  C) nonrepeatable read.", "B", "The other transaction could still roll back its change.", false, {quiz:true}],
+  ["View updatability", "Unit 11 · 13–17", "Staff", "Under the lecture's rules, which view is generally updatable? Enter A, B, or C: A) a grouped COUNT view  B) a DISTINCT join view  C) a simple single-table view selecting columns.", "C", "The DBMS must trace each view row and column to a base row and column.", false, {quiz:true}]
+]]);
+
+// Keep compatibility exercises at the end to preserve existing saved exercise IDs.
+groups.push(["ISO SQL: translated subqueries", [
+  ["Earn more than any B003 staff member", "Unit 9 · 12–14", "Staff", "Using > ANY, return staffNo and salary for staff earning more than at least one staff member at branch B003.", "SELECT staffNo, salary FROM Staff WHERE salary > ANY (SELECT salary FROM Staff WHERE branchNo = 'B003');", "ANY is true if at least one comparison is true. The website translates this comparison before execution.", false, {translated:true}],
+  ["Earn more than every B003 staff member", "Unit 9 · 15–16", "Staff", "Using > ALL, return staffNo and salary for staff earning more than every staff member at branch B003.", "SELECT staffNo, salary FROM Staff WHERE salary > ALL (SELECT salary FROM Staff WHERE branchNo = 'B003');", "ALL is true only if every comparison is true. The website translates this comparison before execution.", false, {translated:true}]
+]], ["ISO SQL: written syntax practice", [
+  ["Grant read access", "Unit 12 · 6–9", "Branch", "Write the ISO SQL statement granting SELECT on Branch to PUBLIC.", "GRANT SELECT ON Branch TO PUBLIC;", "Use GRANT privilege ON table TO recipient.", false, {syntax:"^GRANT\\s+SELECT\\s+ON\\s+Branch\\s+TO\\s+PUBLIC\\s*;?$"}],
+  ["Revoke read access", "Unit 12 · 10–13", "Branch", "Write the ISO SQL statement revoking SELECT on Branch from PUBLIC. You may include RESTRICT.", "REVOKE SELECT ON Branch FROM PUBLIC RESTRICT;", "Use REVOKE privilege ON table FROM recipient.", false, {syntax:"^REVOKE\\s+SELECT\\s+ON\\s+Branch\\s+FROM\\s+PUBLIC(?:\\s+RESTRICT)?\\s*;?$"}],
+  ["Define a reusable domain", "Unit 7 · 15–16", "Staff", "Create domain RoomCount as INTEGER with a CHECK requiring VALUE to be between 1 and 15 inclusive.", "CREATE DOMAIN RoomCount AS INTEGER CHECK (VALUE BETWEEN 1 AND 15);", "CREATE DOMAIN names a type; its CHECK uses VALUE.", false, {syntax:"^CREATE\\s+DOMAIN\\s+RoomCount(?:\\s+AS)?\\s+INTEGER\\s+CHECK\\s*\\(\\s*VALUE\\s+BETWEEN\\s+1\\s+AND\\s+15\\s*\\)\\s*;?$"}],
+  ["Create a view with a check option", "Unit 11 · 6–7, 27–28", "Staff", "Create view Manager3Staff selecting every column from Staff where branchNo is 'B003', with a CHECK OPTION.", "CREATE VIEW Manager3Staff AS SELECT * FROM Staff WHERE branchNo = 'B003' WITH CHECK OPTION;", "Put WITH CHECK OPTION after the defining SELECT.", false, {syntax:"^CREATE\\s+VIEW\\s+Manager3Staff\\s+AS\\s+SELECT\\s+\\*\\s+FROM\\s+Staff\\s+WHERE\\s+branchNo\\s*=\\s*'B003'\\s+WITH(?:\\s+(?:LOCAL|CASCADED))?\\s+CHECK\\s+OPTION\\s*;?$"}],
+  ["Write an ISO-style trigger", "Unit 12 · 32–36", "Viewing", "Write a row-level trigger named LogViewing that runs AFTER INSERT ON Viewing. Reference NEW ROW AS v and insert v.clientNo into ViewingLog(clientNo), using BEGIN ATOMIC ... END.", "CREATE TRIGGER LogViewing AFTER INSERT ON Viewing\nREFERENCING NEW ROW AS v\nFOR EACH ROW\nBEGIN ATOMIC\n  INSERT INTO ViewingLog (clientNo) VALUES (v.clientNo);\nEND;", "Use REFERENCING NEW ROW AS v, then a FOR EACH ROW trigger body.", false, {syntax:"^CREATE\\s+TRIGGER\\s+LogViewing\\s+AFTER\\s+INSERT\\s+ON\\s+Viewing\\s+REFERENCING\\s+NEW\\s+ROW\\s+AS\\s+v\\s+FOR\\s+EACH\\s+ROW\\s+BEGIN\\s+ATOMIC\\s+INSERT\\s+INTO\\s+ViewingLog\\s*\\(\\s*clientNo\\s*\\)\\s+VALUES\\s*\\(\\s*v\\s*\\.\\s*clientNo\\s*\\)\\s*;\\s*END\\s*;?$"}]
+]]);
+
+const exercises = groups.flatMap(([topic, items]) => items.map(([title,slide,table,prompt,sql,hint,ordered=false,operation=null]) =>
+  ({topic,title,slide,table,prompt,sql,hint,ordered,operation})));
 function equalRow(a, b) {
   return a.length === b.length && a.every((value, i) => {
     const other = b[i];
@@ -321,7 +403,7 @@ function seed(SQL, database, tables, variation) {
     commands.push("INSERT INTO " + name + " VALUES " +
       rows.map(row => "(" + row.map(sqlLiteral).join(", ") + ")").join(", "));
   }
-  commands.push("PRAGMA case_sensitive_like = ON", "PRAGMA query_only = ON");
+  commands.push("PRAGMA case_sensitive_like = ON");
   const exec = SQL.cwrap("sqlite3_exec", "number", ["number","string","number","number","number"]);
   const status = exec(database, commands.join("; "), 0, 0, 0);
   if (status) throw new Error("Could not prepare the practice database.");
@@ -331,9 +413,56 @@ function sqlError(SQL, database) {
   return new Error(SQL.UTF8ToString(SQL._sqlite3_errmsg(database)));
 }
 
-function select(SQL, database, query) {
+function sqlCodeMask(sql) {
+  const mask = sql.split("");
+  let i = 0;
+  const hide = (from, to) => { for (let j = from; j < to; j++) mask[j] = " "; };
+  while (i < sql.length) {
+    const start = i;
+    if (sql[i] === "'" || sql[i] === '"' || sql[i] === '`' || sql[i] === '[') {
+      const close = sql[i] === '[' ? ']' : sql[i]; i++;
+      while (i < sql.length) { if (sql[i++] === close) { if (sql[i] === close && close !== ']') i++; else break; } }
+      hide(start, i);
+    } else if (sql.slice(i, i + 2) === '--') {
+      i += 2; while (i < sql.length && sql[i] !== '\n') i++; hide(start, i);
+    } else if (sql.slice(i, i + 2) === '/*') {
+      const end = sql.indexOf('*/', i + 2); i = end < 0 ? sql.length : end + 2; hide(start, i);
+    } else i++;
+  }
+  return mask.join('');
+}
+function translateQuantified(sql) {
+  let translated = sql, count = 0;
+  while (true) {
+    const mask = sqlCodeMask(translated);
+    const matches = [...mask.matchAll(/\b([a-z_][\w]*(?:\s*\.\s*[a-z_][\w]*)?)\s*(<=|>=|<>|!=|=|<|>)\s*(ALL|ANY|SOME)\s*\(/gi)];
+    if (!matches.length) {
+      if (/\b(?:ALL|ANY|SOME)\s*\(/i.test(mask)) throw new Error('ISO compatibility supports ANY, SOME, or ALL only after a comparison with a simple column reference.');
+      return {sql:translated, count};
+    }
+    if (++count > 20) throw new Error('Too many quantified comparisons.');
+    const match = matches[matches.length - 1], start = match.index, open = start + match[0].length - 1;
+    const prior = mask.slice(0, start).trimEnd().slice(-1);
+    if (/[+*/.)-]/.test(prior)) throw new Error('ISO compatibility requires a simple column reference before ANY, SOME, or ALL.');
+    let depth = 1, end = open + 1;
+    while (end < mask.length && depth) { if (mask[end] === '(') depth++; else if (mask[end] === ')') depth--; end++; }
+    if (depth) throw new Error('The quantified subquery has an unmatched parenthesis.');
+    const subquery = translated.slice(open + 1, end - 1);
+    if (!/^\s*SELECT\b/i.test(sqlCodeMask(subquery))) throw new Error('ANY, SOME, and ALL require a SELECT subquery in this practice mode.');
+    const left = translated.slice(start, start + match[1].length), operator = match[2], all = match[3].toUpperCase() === 'ALL';
+    const relation = '__iso_values_' + count, column = '__iso_value_' + count;
+    const comparison = '(' + left + ' ' + operator + ' ' + relation + '.' + column + ')';
+    const exists = value => 'EXISTS (SELECT 1 FROM ' + relation + ' WHERE ' + comparison + ' IS ' + value + ')';
+    // SQL's three-valued ANY/ALL rules: empty sets, false/true dominance, and NULL.
+    const replacement = '(WITH ' + relation + '(' + column + ') AS (' + subquery + ') SELECT CASE WHEN ' + exists(all ? '0' : '1') + ' THEN ' + (all ? '0' : '1') + ' WHEN ' + exists('NULL') + ' THEN NULL ELSE ' + (all ? '1' : '0') + ' END)';
+    translated = translated.slice(0, start) + replacement + translated.slice(end);
+  }
+}
+
+function select(SQL, database, query, kind = "SELECT") {
+  if (kind === "SELECT") query = translateQuantified(query).sql;
   const start = query.replace(/^(?:\s|--[^\r\n]*(?:\r?\n|$)|\/\*[\s\S]*?\*\/)+/, "");
-  if (!/^SELECT\b/i.test(start)) throw new Error("Start with a SELECT statement.");
+  if (!new RegExp("^" + kind.replaceAll(" ", "\\s+") + "\\b", "i").test(start)) throw new Error("Start with " + kind + ".");
   const text = SQL.stringToNewUTF8(start);
   const pointers = SQL._malloc(8);
   let statement = 0;
@@ -345,8 +474,8 @@ function select(SQL, database, query) {
     const tail = SQL.getValue(pointers + 4, "i32");
     const tailStatus = SQL._sqlite3_prepare_v2(database, tail, -1, pointers, 0);
     if (!tailStatus) trailing = SQL.getValue(pointers, "i32");
-    if (tailStatus || trailing) throw new Error("Enter just one SELECT statement.");
-    if (!statement || !SQL._sqlite3_stmt_readonly(statement)) throw new Error("Use a read-only SELECT statement.");
+    if (tailStatus || trailing) throw new Error("Enter just one statement.");
+    if (!statement || (kind === "SELECT" && !SQL._sqlite3_stmt_readonly(statement))) throw new Error("Use a read-only SELECT statement.");
 
     const size = SQL._sqlite3_column_count(statement);
     const columns = Array.from({length:size}, (_, i) => SQL.UTF8ToString(SQL._sqlite3_column_name(statement, i)));
@@ -421,8 +550,22 @@ self.onmessage = async ({data:{request, tables, query, exercise}}) => {
     const results = [];
     for (const variation of [false, true]) {
       results.push(withDatabase(SQL, tables, variation, database => {
-        const expected = select(SQL, database, exercise.sql);
-        const actual = query === undefined ? null : select(SQL, database, query);
+        const op = exercise.operation?.kind ? exercise.operation : null;
+        const runOperation = (db, statement) => {
+          const exec = SQL.cwrap("sqlite3_exec", "number", ["number","string","number","number","number"]);
+          const execute = text => { if (text && exec(db, text, 0, 0, 0)) throw sqlError(SQL, db); };
+          execute(op.setup);
+          if (op.kind === "TRANSACTION") {
+            if (!/^\s*BEGIN\s*(?:TRANSACTION)?\s*;/i.test(statement) || !/;\s*(COMMIT|ROLLBACK)\s*;?\s*$/i.test(statement)) throw new Error("Begin and end your transaction explicitly.");
+            const parts = statement.split(';').map(x => x.trim()).filter(Boolean);
+            if (parts.length !== 3 || !/^UPDATE\b/i.test(parts[1]) || !/^(COMMIT|ROLLBACK)$/i.test(parts[2])) throw new Error("Use BEGIN, one UPDATE, then COMMIT or ROLBACK.");
+            execute(statement);
+          } else select(SQL, db, statement, op.kind);
+          execute(op.after);
+          return select(SQL, db, op.observe);
+        };
+        const expected = op ? runOperation(database, exercise.sql) : select(SQL, database, exercise.sql);
+        const actual = query === undefined ? null : (op ? withDatabase(SQL, tables, variation, db => runOperation(db, query)) : select(SQL, database, query));
         const mismatch = actual ? compare(actual, expected, exercise.ordered) : "";
         return {expected, actual, mismatch};
       }));
@@ -431,7 +574,7 @@ self.onmessage = async ({data:{request, tables, query, exercise}}) => {
     const [base, variation] = results;
     const mismatch = base.mismatch || (variation?.mismatch ?
       "Your output matches the displayed data but changes on a second dataset. Recheck your query against the conditions in the prompt." : "");
-    self.postMessage({request, result:{expected:base.expected, actual:base.actual, mismatch}});
+    self.postMessage({request, result:{expected:base.expected, actual:base.actual, mismatch, translated: query !== undefined && !exercise.operation?.kind && translateQuantified(query).count > 0}});
   } catch (error) {
     self.postMessage({request, error:error.message});
   }
@@ -482,10 +625,15 @@ function renderProgress() {
 }
 
 let index = 0;
+const topicGroups = [];
 for (const [topic, items] of groups) {
-  const title = make("div", topic);
-  title.className = "topic";
-  $("curriculum").append(title);
+  const firstIndex = index;
+  const section = make("div");
+  section.setAttribute("aria-label", topic);
+  $("curriculum").append(section);
+  const topicOption = make("option", topic);
+  topicOption.value = topic;
+  $("topic-select").append(topicOption);
   const options = make("optgroup");
   options.label = topic;
   for (const [name] of items) {
@@ -497,14 +645,19 @@ for (const [topic, items] of groups) {
     badge.setAttribute("aria-hidden","true");
     button.append(badge, make("span", name));
     button.onclick = () => openExercise(i);
-    $("curriculum").append(button);
+    section.append(button);
     lessonButtons.push(button);
     const option = make("option", (i + 1) + ". " + name);
     option.value = i;
     options.append(option);
   }
   $("lesson-select").append(options);
+  topicGroups.push({topic, section, options, firstIndex});
 }
+$("topic-select").onchange = event => {
+  const group = topicGroups.find(item => item.topic === event.target.value);
+  if (group) openExercise(group.firstIndex);
+};
 $("lesson-select").onchange = event => openExercise(Number(event.target.value));
 
 function renderTable(container, columns, rows, rowChanges = new Map(), columnChanges = new Set()) {
@@ -730,17 +883,62 @@ function renderResult() {
   legend.hidden = !legend.childElementCount;
 }
 
+function compatibilityNote(exercise) {
+  if (exercise.operation?.quiz) return "";
+  const title = exercise.title;
+  if (exercise.operation?.syntax) {
+    const detail = {
+      "Grant read access": "The checker recognizes the requested GRANT statement but does not create a user or grant access.",
+      "Revoke read access": "The checker recognizes the requested REVOKE statement but does not remove any real privilege.",
+      "Define a reusable domain": "The checker checks the requested RoomCount definition; SQLite does not create a domain or enforce its range.",
+      "Create a view with a check option": "The checker recognizes the requested view definition but does not create the view or test whether the check option blocks an update.",
+      "Write an ISO-style trigger": "The checker looks for the requested ISO trigger form; it does not create or fire the trigger."
+    };
+    return (detail[title] || "This statement is not executed.") + " The syntax checker recognizes only a limited form, so it may reject equivalent valid ISO SQL. Use the slides for exam syntax.";
+  }
+  if (exercise.operation?.translated) return "Your ANY, SOME, or ALL comparison is converted to SQLite before it runs. For this question, simple unquoted column comparisons to a SELECT are supported; more complex expressions may be rejected even if valid ISO SQL. The translation handles empty results and NULL values, but the checker compares results and does not require you to use the operator named in the prompt.";
+  if (title === "Log new viewings") return "Write SQLite trigger syntax here: the checker creates your trigger, inserts one viewing, and checks the log. The course uses a different ISO trigger form, so practice that form in ‘Write an ISO-style trigger’ before the exam. Passing this test only shows that the trigger worked for the test insert.";
+  if (title === "Define a foreign key") return "The checker inspects the declared parent, columns, and ON DELETE action. Foreign-key enforcement is disabled in this practice database, so it does not actually test a cascading deletion or whether the constraint prevents invalid references.";
+  if (title === "Define a primary key") return "The checker inspects the declared column names, types, NOT NULL flags, and primary key. It does not try inserting invalid rows. SQLite's type and primary-key behavior can differ from the course's ISO rules.";
+  if (title === "Create a composite index") return "The checker inspects the indexed columns and their order. It does not test query performance or verify every index property. The lecture notes describe CREATE INDEX as database-specific rather than standard ISO SQL.";
+  if (title === "Create a table" || title === "Add a column") return "The checker compares the resulting column names and declared types. SQLite's flexible typing means it may accept values that a stricter database would reject; this question does not test type enforcement.";
+  if (exercise.topic === "Views") return "The checker creates the view and compares the rows and columns it returns. It does not test updates through the view or WITH CHECK OPTION, which SQLite does not support. For grouped views, group every selected non-aggregate column as taught in class.";
+  if (exercise.topic === "Transactions") return "The checker requires BEGIN, one UPDATE, and COMMIT or ROLLBACK, then compares the final Staff rows. It does not test isolation or concurrent transactions. The course's ISO transaction model may not require SQLite's explicit BEGIN syntax.";
+  if (exercise.topic === "GROUP BY & HAVING" || title === "Count staff at every branch") return "The checker compares the resulting groups and counts. SQLite can accept a selected column that is neither grouped nor aggregated, even where the course's rules would reject it. For the exam, group each selected non-aggregate column.";
+  if (exercise.topic === "INSERT") return "The checker compares the destination table after your INSERT on two datasets. It may accept a different INSERT that produces the same rows, even when the prompt asks for INSERT … SELECT. The sample tables do not reproduce every course constraint.";
+  if (exercise.topic === "UPDATE" || exercise.topic === "DELETE") return "The checker compares the changed table on two fresh datasets, including rows that should remain unchanged. It does not prove your statement will behave correctly for every possible dataset or enforce all the course's constraints.";
+  if (exercise.topic === "Subqueries") return "The checker compares output on two datasets; it does not verify that you used the subquery, EXISTS, or NOT EXISTS requested in the prompt. For exam practice, use the requested construct even if an alternative query also passes.";
+  if (exercise.topic === "Set operations") return "SQLite executes the set operation and the checker compares the resulting cities. The slides sometimes put parentheses around each SELECT or use CORRESPONDING; SQLite may reject that course-style syntax even though the underlying set operation is the same.";
+  if (exercise.topic === "Joins") return "The checker compares the joined rows and columns on two datasets. It does not require a particular join syntax, and matching these datasets alone does not prove the join is correct for every possible dataset.";
+  if (title === "Match an address fragment" || title === "Match a one-character suffix") return "This database sets SQLite LIKE comparisons to be case-sensitive. Case sensitivity can depend on the database and collation, so follow the matching behavior described in the exam question.";
+  if (title === "Calculate monthly salaries") return "Salary values are stored as SQLite REAL numbers, so this division can produce decimals. Other SQL types or database engines can behave differently for division; use the data types and arithmetic rules given in the course question.";
+  if (title === "Count distinct properties viewed in May") return "The practice database stores dates as YYYY-MM-DD text, so this question compares those strings chronologically. Your course may use the SQL DATE type and date literals instead.";
+  if (exercise.topic === "ORDER BY") return "The checker also checks the requested row order for this exercise. Sorting of text can depend on database collation; use the ORDER BY columns and directions requested by the question.";
+  if (exercise.topic === "Aggregates") return "The checker compares the aggregate values and column names on two datasets. It does not require a particular equivalent query, and SQLite's numeric type behavior can differ from the course's SQL types.";
+  return "The checker compares your output and column names on two datasets. It may accept a different query that happens to give the same results; for exam practice, follow the requested SQL and the rules from the slides.";
+}
+
 function openExercise(i) {
   if (!exercises[i]) return;
   current = i;
   const exercise = exercises[i];
+  $("topic-select").value = exercise.topic;
+  for (const group of topicGroups) {
+    const active = group.topic === exercise.topic;
+    group.section.hidden = !active;
+    group.options.hidden = !active;
+  }
   $("lesson-select").value = i;
   $("task-topic").textContent = exercise.topic;
-  $("task-slide").textContent = "· Slides " + exercise.slide;
+  $("task-slide").textContent = "· " + (exercise.slide.startsWith("Unit") ? exercise.slide : "Unit 8 · Slides " + exercise.slide);
   $("task-title").textContent = exercise.title;
   $("task-prompt").textContent = exercise.prompt;
+  const note = compatibilityNote(exercise);
+  $("compatibility").hidden = !note;
+  $("compatibility").open = true;
+  $("compatibility-text").textContent = note;
   const meta = expected.get(i);
-  $("contract").textContent = "Table " + exercise.table + (meta ? " · Output columns " + meta.columns.join(", ") : "");
+  $("contract").textContent = "Table " + exercise.table + (exercise.operation ? " · Result after your statement (fresh database each run)" : (meta ? " · Output columns " + meta.columns.join(", ") : ""));
   $("query").value = drafts[i] ?? "";
   $("query").scrollTop = 0;
   updateLines();
@@ -752,7 +950,12 @@ function openExercise(i) {
   renderResult();
   renderProgress();
   save();
-  if (!meta) askEngine();
+  document.querySelector(".result-grid").hidden = !!(exercise.operation?.quiz || exercise.operation?.syntax);
+  $("format").disabled = !!(exercise.operation?.quiz || exercise.operation?.syntax);
+  if (exercise.operation?.quiz) $("contract").textContent = "Concept check · Enter A, B, or C in the editor";
+  else if (exercise.operation?.syntax) $("contract").textContent = "Syntax check only · This statement is not executed; only the documented exercise form is recognized.";
+  else if (exercise.operation?.translated) { $("contract").textContent = "Translated for SQLite · ANY / ALL / SOME comparisons support simple column references only; not a complete ISO SQL parser."; if (!meta) askEngine(); }
+  else if (!meta) askEngine();
 }
 
 function resetWorker() {
@@ -803,23 +1006,35 @@ function finish({request, error, result}, restart = false) {
     lastCheck.delete(i);
   }
   if (i !== current) {
-    if (!expected.has(current)) askEngine();
+    if (!expected.has(current) && !exercises[current].operation?.quiz && !exercises[current].operation?.syntax) askEngine();
     return;
   }
-  if (result) {
-    $("contract").textContent = "Table " + exercises[i].table + " · Output columns " + result.expected.columns.join(", ");
+  if (result && !exercises[i].operation?.translated) {
+    $("contract").textContent = "Table " + exercises[i].table + (exercises[i].operation ? " · Result after your statement (fresh database each run)" : " · Output columns " + result.expected.columns.join(", "));
   }
   if (error) feedback(error, "bad");
   else if (query === undefined) feedback("");
-  else feedback(result.mismatch || "Correct. Your result matches both practice datasets.", result.mismatch ? "bad" : "good");
+  else feedback((result.mismatch || "Correct. Your result matches both practice datasets.") + (result.translated ? " Your ANY / ALL / SOME comparison was translated for SQLite." : ""), result.mismatch ? "bad" : "good");
   renderResult();
 }
 
 function run() {
   const query = $("query").value.trim();
   if (!query) {
-    feedback("Write a SELECT statement first.", "bad");
+    feedback("Write a SQL statement first.", "bad");
     $("query").focus();
+    return;
+  }
+  if (exercises[current].operation?.syntax) {
+    const valid = new RegExp(exercises[current].operation.syntax, "i").test(query) && (exercises[current].title !== "Create a view with a check option" || query.includes("'B003'"));
+    if (valid) { solved.add(current); skipped.delete(current); save(); renderProgress(); }
+    feedback(valid ? "Recognized the requested course-style form. Syntax checked only; not executed." : "This checker did not recognize that form. It supports the specific form described in the prompt; equivalent ISO statements may not be recognized.", valid ? "good" : "bad");
+    return;
+  }
+  if (exercises[current].operation?.quiz) {
+    const correct = query.toUpperCase() === exercises[current].sql;
+    if (correct) { solved.add(current); skipped.delete(current); save(); renderProgress(); }
+    feedback(correct ? "Correct." : "Not quite. Review the hint and try again.", correct ? "good" : "bad");
     return;
   }
   renderResult();
